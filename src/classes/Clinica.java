@@ -9,12 +9,14 @@ import classes.profissionais.ProfissionalSaude;
 
 public class Clinica {
 
+    private static final int CAPACIDADE_MAXIMA = 100;
+
     private String nome;
 
-    private Especialidade[] especialidades = new Especialidade[100];
-    private ProfissionalSaude[] profissionais = new ProfissionalSaude[100];
-    private Paciente[] pacientes = new Paciente[100];
-    private Consulta[] consultas = new Consulta[100];
+    private Especialidade[] especialidades = new Especialidade[CAPACIDADE_MAXIMA];
+    private ProfissionalSaude[] profissionais = new ProfissionalSaude[CAPACIDADE_MAXIMA];
+    private Paciente[] pacientes = new Paciente[CAPACIDADE_MAXIMA];
+    private Consulta[] consultas = new Consulta[CAPACIDADE_MAXIMA];
 
     private int totalEspecialidades = 0;
     private int totalProfissionais = 0;
@@ -28,6 +30,10 @@ public class Clinica {
     }
 
     public void cadastrarEspecialidade(String nome, String descricao) {
+        if (totalEspecialidades >= CAPACIDADE_MAXIMA) {
+            System.out.println("ERRO: Limite de especialidades atingido.");
+            return;
+        }
         contadorCodigoEspecialidade++;
         Especialidade esp = new Especialidade(contadorCodigoEspecialidade, nome, descricao);
         especialidades[totalEspecialidades] = esp;
@@ -36,6 +42,10 @@ public class Clinica {
     }
 
     public void cadastrarProfissional(int tipo, String registro, String nome, String telefone, int codigoEspecialidade) {
+        if (totalProfissionais >= CAPACIDADE_MAXIMA) {
+            System.out.println("ERRO: Limite de profissionais atingido.");
+            return;
+        }
         Especialidade esp = null;
         ProfissionalSaude profissional;
         for (int i = 0; i < totalEspecialidades; i++) {
@@ -71,6 +81,10 @@ public class Clinica {
     }
 
     public void cadastrarPaciente(String cpf, String nome, String telefone, String dataNascimento) {
+        if (totalPacientes >= CAPACIDADE_MAXIMA) {
+            System.out.println("ERRO: Limite de pacientes atingido.");
+            return;
+        }
         Paciente pac = new Paciente(cpf, nome, telefone, dataNascimento);
         pacientes[totalPacientes] = pac;
         totalPacientes++;
@@ -78,6 +92,12 @@ public class Clinica {
     }
 
     public void agendarConsulta(String cpfPaciente, int tipo, String registroProfissional, String dataHora) {
+        String tipoRegistro = obterTipoRegistro(tipo);
+        if (tipoRegistro == null) {
+            System.out.println("ERRO: Tipo de profissional invalido.");
+            return;
+        }
+
         Paciente paciente = null;
         for (int i = 0; i < totalPacientes; i++) {
             String cpfAtual = pacientes[i].getCpf();
@@ -93,8 +113,10 @@ public class Clinica {
 
         ProfissionalSaude profissional = null;
         for (int i = 0; i < totalProfissionais; i++) {
-            String registroAtual = profissionais[i].getRegistroProfissional();
-            if (registroAtual.equals(registroProfissional)) {
+            ProfissionalSaude profissionalAtual = profissionais[i];
+            String registroAtual = profissionalAtual.getRegistroProfissional();
+            if (registroAtual.equals(registroProfissional)
+                    && profissionalAtual.getTipoRegistro().equals(tipoRegistro)) {
                 profissional = profissionais[i];
             }
         }
@@ -104,19 +126,14 @@ public class Clinica {
             return;
         }
 
-        for (int i = 0; i < totalConsultas; i++) {
-            ProfissionalSaude profDaConsulta = consultas[i].getProfissional();
-            String registroDaConsulta = profDaConsulta.getRegistroProfissional();
-            String horaDaConsulta = consultas[i].getDataHora();
-            boolean estaCancelada = consultas[i].isCancelada();
+        if (temConflitoDeHorario(profissional, dataHora)) {
+            System.out.println("ERRO: Profissional ja tem consulta nesse horario.");
+            return;
+        }
 
-            boolean mesmoRegistro = registroDaConsulta.equals(registroProfissional);
-            boolean mesmoHorario = horaDaConsulta.equals(dataHora);
-
-            if (mesmoRegistro && mesmoHorario && !estaCancelada) {
-                System.out.println("ERRO: Profissional ja tem consulta nesse horario.");
-                return;
-            }
+        if (totalConsultas >= CAPACIDADE_MAXIMA) {
+            System.out.println("ERRO: Limite de consultas atingido.");
+            return;
         }
 
         contadorCodigoConsulta++;
@@ -124,6 +141,19 @@ public class Clinica {
         consultas[totalConsultas] = consulta;
         totalConsultas++;
         System.out.println("Consulta agendada: " + consulta.toString());
+    }
+
+    private boolean temConflitoDeHorario(ProfissionalSaude profissional, String dataHora) {
+        for (int i = 0; i < totalConsultas; i++) {
+            Consulta consulta = consultas[i];
+            boolean mesmoProfissional = consulta.getProfissional() == profissional;
+            boolean mesmoHorario = consulta.getDataHora().equals(dataHora);
+
+            if (mesmoProfissional && mesmoHorario && !consulta.isCancelada()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void concluirConsulta(int codigoConsulta, String observacao) {
@@ -198,14 +228,34 @@ public class Clinica {
     }
 
 
-    public void listarConsultasPorProfissional(String registro) {
+    public void listarConsultasPorProfissional(int tipo, String registro) {
+        String tipoRegistro = obterTipoRegistro(tipo);
+        if (tipoRegistro == null) {
+            System.out.println("ERRO: Tipo de profissional invalido.");
+            return;
+        }
         System.out.println("\n===================================================");
         System.out.println("            CONSULTAS DO PROFISSIONAL");
         System.out.println("===================================================");
         for (int i = 0; i < totalConsultas; i++) {
-            if (consultas[i].getProfissional().getRegistroProfissional().equals(registro)) {
+            ProfissionalSaude profissional = consultas[i].getProfissional();
+            if (profissional.getRegistroProfissional().equals(registro)
+                    && profissional.getTipoRegistro().equals(tipoRegistro)) {
                 System.out.println("  " + consultas[i].toString() + "\n");
             }
+        }
+    }
+
+    private String obterTipoRegistro(int tipo) {
+        switch (tipo) {
+            case 1:
+                return "CRM";
+            case 2:
+                return "CREFITO";
+            case 3:
+                return "CRO";
+            default:
+                return null;
         }
     }
 
@@ -250,16 +300,80 @@ public class Clinica {
 
 
     public void exibirRelatorio() {
+        ResumoConsultas resumo = new ResumoConsultas();
         System.out.println("\n===================================================");
         System.out.println("         RELATORIO GERAL - " + nome);
         System.out.println("===================================================");
         System.out.println("  Especialidades: " + totalEspecialidades);
         System.out.println("  Profissionais:  " + totalProfissionais);
         System.out.println("  Pacientes:      " + totalPacientes);
-        System.out.println("  Total consultas:" + totalConsultas);
-        System.out.println("  Realizadas:     " + contarConsultasRealizadasRecursivo(0));
-        System.out.println("  Canceladas:     " + contarConsultasCanceladasRecursivo(0));
+        System.out.println("  Total consultas:" + resumo.getTotal());
+        System.out.println("  Realizadas:     " + resumo.getRealizadas());
+        System.out.println("  Canceladas:     " + resumo.getCanceladas());
+        System.out.printf("  Conclusao:      %.1f%%%n", resumo.getPercentualRealizadas());
         System.out.println("===================================================");
+    }
+
+    private class ResumoConsultas {
+
+        private final Integer total;
+        private final Integer realizadas;
+        private final Integer canceladas;
+        private final Double percentualRealizadas;
+
+        private ResumoConsultas() {
+            total = totalConsultas;
+            realizadas = contarConsultasRealizadasRecursivo(0);
+            canceladas = contarConsultasCanceladasRecursivo(0);
+
+            int totalSeguro;
+            if (total == null) {
+                totalSeguro = 0;
+            } else {
+                totalSeguro = total;
+            }
+
+            int realizadasSeguras;
+            if (realizadas == null) {
+                realizadasSeguras = 0;
+            } else {
+                realizadasSeguras = realizadas;
+            }
+
+            if (totalSeguro == 0) {
+                percentualRealizadas = 0.0;
+            } else {
+                percentualRealizadas = (realizadasSeguras * 100.0) / totalSeguro;
+            }
+        }
+
+        private int getTotal() {
+            if (total == null) {
+                return 0;
+            }
+            return total;
+        }
+
+        private int getRealizadas() {
+            if (realizadas == null) {
+                return 0;
+            }
+            return realizadas;
+        }
+
+        private int getCanceladas() {
+            if (canceladas == null) {
+                return 0;
+            }
+            return canceladas;
+        }
+
+        private double getPercentualRealizadas() {
+            if (percentualRealizadas == null) {
+                return 0.0;
+            }
+            return percentualRealizadas;
+        }
     }
 
     public Consulta buscarConsultaRecursivo(int codigo, int indice) {

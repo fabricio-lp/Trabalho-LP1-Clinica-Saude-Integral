@@ -205,7 +205,7 @@ public class Main {
                     else if (tipo == 3) 
                         System.out.print("CRO: ");
                     String registro = scanner.nextLine();
-                    clinica.listarConsultasPorProfissional(registro);
+                    clinica.listarConsultasPorProfissional(tipo, registro);
                     voltarMenu();
                     break;
                 }
