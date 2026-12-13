@@ -48,6 +48,7 @@ public class Clinica {
         }
         Especialidade esp = null;
         ProfissionalSaude profissional;
+        String tipoRegistro = null;
         for (int i = 0; i < totalEspecialidades; i++) {
             if (especialidades[i].getCodigo() == codigoEspecialidade) {
                 esp = especialidades[i];
@@ -61,19 +62,28 @@ public class Clinica {
         switch (tipo) {
             case 1:
                 profissional = new Medico(nome, telefone, registro, esp);
+                tipoRegistro = "CRM";
                 break;
 
             case 2:
                 profissional = new Fisioterapeuta(nome, telefone, registro, esp);
+                tipoRegistro = "CREFITO";
                 break;
 
             case 3:
                 profissional = new Dentista(nome, telefone, registro, esp);
+                tipoRegistro = "CRO";
                 break;
 
             default:
                 System.out.println("Tipo invalido!");
                 return;
+        }
+        for (int i = 0; i < totalProfissionais; i++){
+            if (profissionais[i].getTipoRegistro().equals(tipoRegistro) &&
+                profissionais[i].getRegistroProfissional().equals(registro)){
+                System.out.println("ERRO: Profissional já cadastrado.");
+            }
         }
         profissionais[totalProfissionais] = profissional;
         totalProfissionais++;
@@ -84,6 +94,12 @@ public class Clinica {
         if (totalPacientes >= CAPACIDADE_MAXIMA) {
             System.out.println("ERRO: Limite de pacientes atingido.");
             return;
+        }
+        for (int i = 0; i < totalPacientes; i++) {
+            if (pacientes[i].getCpf().equals(cpf)) {
+                System.out.println("ERRO: Paciente já cadastrado.");
+                return;
+            }
         }
         Paciente pac = new Paciente(cpf, nome, telefone, dataNascimento);
         pacientes[totalPacientes] = pac;

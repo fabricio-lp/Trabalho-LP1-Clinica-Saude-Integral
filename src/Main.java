@@ -53,8 +53,7 @@ public class Main {
             System.out.println("===================================================");
 
             System.out.print("Escolha uma opcao: ");
-            opcao = scanner.nextInt();
-            scanner.nextLine();
+            opcao = lerInteiro(scanner);
 
             switch (opcao) {
                 case 1:
@@ -76,8 +75,7 @@ public class Main {
                     System.out.println("[2]  Fisioterapeuta");
                     System.out.println("[3]  Dentista");
                     System.out.print("Escolha: ");
-                    int tipo = scanner.nextInt();
-                    scanner.nextLine();
+                    int tipo = lerInteiro(scanner);
                     if (tipo == 1)
                         System.out.print("CRM: ");
                     else if (tipo == 2) 
@@ -92,8 +90,7 @@ public class Main {
                     System.out.print("\n--- Lista de Especialidades ---");
                     clinica.listarEspecialidades();
                     System.out.print("Codigo da especialidade: ");
-                    int codEsp = scanner.nextInt();
-                    scanner.nextLine();
+                    int codEsp = lerInteiro(scanner);
                     clinica.cadastrarProfissional(tipo, registro, nomeProf, telefone, codEsp);
                     voltarMenu();
                     break;
@@ -126,8 +123,7 @@ public class Main {
                     System.out.println("[2]  Fisioterapeuta");
                     System.out.println("[3]  Dentista");
                     System.out.print("Escolha: ");
-                    int tipo = scanner.nextInt();
-                    scanner.nextLine();
+                    int tipo = lerInteiro(scanner);
                     if (tipo == 1)
                         System.out.print("CRM: ");
                     else if (tipo == 2) 
@@ -146,8 +142,7 @@ public class Main {
                     System.out.println("\n--- Concluir Consulta ---");
                     clinica.listarConsultasAgendadas();
                     System.out.print("Codigo da consulta: ");
-                    int codigo = scanner.nextInt();
-                    scanner.nextLine();
+                    int codigo = lerInteiro(scanner);
                     System.out.print("Observacao medica: ");
                     String obs = scanner.nextLine();
                     clinica.concluirConsulta(codigo, obs);
@@ -159,8 +154,7 @@ public class Main {
                     System.out.println("\n--- Cancelar Consulta ---");
                     clinica.listarConsultasAgendadas();
                     System.out.print("Codigo da consulta: ");
-                    int codigoCancelamento = scanner.nextInt();
-                    scanner.nextLine();
+                    int codigoCancelamento = lerInteiro(scanner);
                     clinica.cancelarConsulta(codigoCancelamento);
                     voltarMenu();
                     break;
@@ -196,8 +190,7 @@ public class Main {
                     System.out.println("[2]  Fisioterapeuta");
                     System.out.println("[3]  Dentista");
                     System.out.print("Escolha: ");
-                    int tipo = scanner.nextInt();
-                    scanner.nextLine();
+                    int tipo = lerInteiro(scanner);
                     if (tipo == 1)
                         System.out.print("CRM: ");
                     else if (tipo == 2) 
@@ -247,5 +240,15 @@ public class Main {
         IO.println("\nPressione ENTER para voltar ao menu.");
         IO.readln();
     }
+
+    private static int lerInteiro(Scanner scanner) {
+    while (true) {
+        try {
+            return Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            System.out.print("Digite um número válido: ");
+        }
+    }
+}
 
 }
