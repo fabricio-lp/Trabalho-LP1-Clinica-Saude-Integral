@@ -83,6 +83,7 @@ public class Clinica {
             if (profissionais[i].getTipoRegistro().equals(tipoRegistro) &&
                 profissionais[i].getRegistroProfissional().equals(registro)){
                 System.out.println("ERRO: Profissional já cadastrado.");
+                return;
             }
         }
         profissionais[totalProfissionais] = profissional;

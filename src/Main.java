@@ -181,7 +181,7 @@ public class Main {
                     System.out.println("[3]  Dentista");
                     System.out.print("Escolha: ");
                     int tipo = lerInteiro(scanner);
-
+                    escolherTipo(tipo);
                     String registro = scanner.nextLine();
                     clinica.listarConsultasPorProfissional(tipo, registro);
                     voltarMenu();
