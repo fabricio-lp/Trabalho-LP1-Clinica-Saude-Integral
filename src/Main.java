@@ -56,7 +56,7 @@ public class Main {
             opcao = lerInteiro(scanner);
 
             switch (opcao) {
-                case 1:
+                case 1: // Cadastrar Especialidade
                     { 
                     System.out.println("\n--- Cadastro de Especialidade ---");
                     System.out.print("Nome da especialidade: ");
@@ -68,7 +68,7 @@ public class Main {
                     break;
                 }
 
-                case 2:
+                case 2: // Cadastrar Profissional
                     {
                     System.out.println("\n--- Cadastro de Profissional ---");
                     System.out.println("[1]  Médico");
@@ -91,7 +91,7 @@ public class Main {
                     break;
                 }
 
-                case 3:
+                case 3: // Cadastrar Paciente
                     {
                     System.out.println("\n--- Cadastro de Paciente ---");
                     System.out.print("CPF: ");
@@ -106,7 +106,7 @@ public class Main {
                     voltarMenu();
                     break;
                 }
-                case 4:
+                case 4: // Agendar Consulta
                     {
                     System.out.println("\n--- Agendamento de Consulta ---");
                     clinica.listarPacientes();
@@ -127,7 +127,7 @@ public class Main {
                     voltarMenu();
                     break;
                 }
-                case 5:
+                case 5: // Concluir Consulta
                     {
                     System.out.println("\n--- Concluir Consulta ---");
                     clinica.listarConsultasAgendadas();
@@ -139,7 +139,7 @@ public class Main {
                     voltarMenu();
                     break;
                 }
-                case 6:
+                case 6: // Cancelar Consulta
                     {
                     System.out.println("\n--- Cancelar Consulta ---");
                     clinica.listarConsultasAgendadas();
@@ -149,22 +149,22 @@ public class Main {
                     voltarMenu();
                     break;
                 }
-                case 7:
+                case 7: // Listar Especialidades
                     clinica.listarEspecialidades();
                     voltarMenu();
                     break;
 
-                case 8:
+                case 8: // Listar Profissionais
                     clinica.listarProfissionais();
                     voltarMenu();
                     break;
 
-                case 9:
+                case 9: // Listar Pacientes
                     clinica.listarPacientes();
                     voltarMenu();
                     break;
 
-                case 10:
+                case 10: // Consultas por Paciente
                     {
                     System.out.println("\n--- Consultas por Paciente ---");
                     System.out.print("CPF do paciente: ");
@@ -173,7 +173,7 @@ public class Main {
                     voltarMenu();
                     break;
                 }
-                case 11:
+                case 11: // Consultas por Profissional
                     {
                     System.out.println("\n--- Consultas por Profissional ---");
                     System.out.println("[1]  Médico");
@@ -187,31 +187,31 @@ public class Main {
                     voltarMenu();
                     break;
                 }
-                case 12:
+                case 12: // Listar Consultas Agendadas
                     clinica.listarConsultasAgendadas();
                     voltarMenu();
                     break;
 
-                case 13:
+                case 13: // Listar Todas as Consultas
                     clinica.listarTodasConsultas();
                     voltarMenu();
                     break;
 
-                case 14:
+                case 14: // Relatorio Geral
                     clinica.exibirRelatorio();
                     voltarMenu();
                     break;
                 
-                case 15:
+                case 15: // Demonstrar Atendimentos
                     clinica.listarAtendimentos();
                     voltarMenu();
                     break;
 
-                case 0:
+                case 0: // Sair
                     System.out.println("\nEncerrando o sistema. Ate logo!");
                     break;
 
-                default:
+                default: // Opcao Invalida
                     System.out.println("\nOpcao invalida. Tente novamente.");
                     voltarMenu();
                     break;
