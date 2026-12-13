@@ -64,7 +64,7 @@ public class Main {
                     System.out.print("Descricao: ");
                     String descricao = scanner.nextLine();
                     clinica.cadastrarEspecialidade(nome, descricao);
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
                 }
 
@@ -87,7 +87,7 @@ public class Main {
                     System.out.print("Codigo da especialidade: ");
                     int codEsp = lerInteiro(scanner);
                     clinica.cadastrarProfissional(tipo, registro, nomeProf, telefone, codEsp);
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
                 }
 
@@ -103,7 +103,7 @@ public class Main {
                     System.out.print("Data de nascimento (dd/MM/yyyy): ");
                     String dataNasc = scanner.nextLine();
                     clinica.cadastrarPaciente(cpf, nomePaciente, telefonePaciente, dataNasc);
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
                 }
                 case 4: // Agendar Consulta
@@ -124,7 +124,7 @@ public class Main {
                     System.out.print("Data e hora (dd/MM/yyyy HH:mm): ");
                     String dataHora = scanner.nextLine();
                     clinica.agendarConsulta(cpfConsulta, tipo, registro, dataHora);
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
                 }
                 case 5: // Concluir Consulta
@@ -136,7 +136,7 @@ public class Main {
                     System.out.print("Observacao medica: ");
                     String obs = scanner.nextLine();
                     clinica.concluirConsulta(codigo, obs);
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
                 }
                 case 6: // Cancelar Consulta
@@ -146,22 +146,22 @@ public class Main {
                     System.out.print("Codigo da consulta: ");
                     int codigoCancelamento = lerInteiro(scanner);
                     clinica.cancelarConsulta(codigoCancelamento);
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
                 }
                 case 7: // Listar Especialidades
                     clinica.listarEspecialidades();
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
 
                 case 8: // Listar Profissionais
                     clinica.listarProfissionais();
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
 
                 case 9: // Listar Pacientes
                     clinica.listarPacientes();
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
 
                 case 10: // Consultas por Paciente
@@ -170,7 +170,7 @@ public class Main {
                     System.out.print("CPF do paciente: ");
                     String cpfPaciente = scanner.nextLine();
                     clinica.listarConsultasPorPaciente(cpfPaciente);
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
                 }
                 case 11: // Consultas por Profissional
@@ -184,27 +184,27 @@ public class Main {
                     escolherTipo(tipo);
                     String registro = scanner.nextLine();
                     clinica.listarConsultasPorProfissional(tipo, registro);
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
                 }
                 case 12: // Listar Consultas Agendadas
                     clinica.listarConsultasAgendadas();
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
 
                 case 13: // Listar Todas as Consultas
                     clinica.listarTodasConsultas();
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
 
                 case 14: // Relatorio Geral
                     clinica.exibirRelatorio();
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
                 
                 case 15: // Demonstrar Atendimentos
                     clinica.listarAtendimentos();
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
 
                 case 0: // Sair
@@ -213,7 +213,7 @@ public class Main {
 
                 default: // Opcao Invalida
                     System.out.println("\nOpcao invalida. Tente novamente.");
-                    voltarMenu();
+                    voltarMenu(scanner);
                     break;
             }
 
@@ -221,9 +221,9 @@ public class Main {
 
         scanner.close();
     }
-    public static void voltarMenu() {
-        IO.println("\nPressione ENTER para voltar ao menu.");
-        IO.readln();
+    public static void voltarMenu(Scanner scanner) {
+        System.out.println("\nPressione ENTER para voltar ao menu.");
+        scanner.nextLine();
     }
 
     private static int lerInteiro(Scanner scanner) {
