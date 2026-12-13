@@ -76,12 +76,7 @@ public class Main {
                     System.out.println("[3]  Dentista");
                     System.out.print("Escolha: ");
                     int tipo = lerInteiro(scanner);
-                    if (tipo == 1)
-                        System.out.print("CRM: ");
-                    else if (tipo == 2) 
-                        System.out.print("CREFITO: ");
-                    else if (tipo == 3) 
-                        System.out.print("CRO: ");
+                    escolherTipo(tipo);
                     String registro = scanner.nextLine();
                     System.out.print("Nome: ");
                     String nomeProf = scanner.nextLine();
@@ -124,12 +119,7 @@ public class Main {
                     System.out.println("[3]  Dentista");
                     System.out.print("Escolha: ");
                     int tipo = lerInteiro(scanner);
-                    if (tipo == 1)
-                        System.out.print("CRM: ");
-                    else if (tipo == 2) 
-                        System.out.print("CREFITO: ");
-                    else if (tipo == 3) 
-                        System.out.print("CRO: ");
+                    escolherTipo(tipo);
                     String registro = scanner.nextLine();
                     System.out.print("Data e hora (dd/MM/yyyy HH:mm): ");
                     String dataHora = scanner.nextLine();
@@ -191,12 +181,7 @@ public class Main {
                     System.out.println("[3]  Dentista");
                     System.out.print("Escolha: ");
                     int tipo = lerInteiro(scanner);
-                    if (tipo == 1)
-                        System.out.print("CRM: ");
-                    else if (tipo == 2) 
-                        System.out.print("CREFITO: ");
-                    else if (tipo == 3) 
-                        System.out.print("CRO: ");
+
                     String registro = scanner.nextLine();
                     clinica.listarConsultasPorProfissional(tipo, registro);
                     voltarMenu();
@@ -249,6 +234,15 @@ public class Main {
             System.out.print("Digite um número válido: ");
         }
     }
-}
+    }
+
+    public static void escolherTipo(int tipo) {
+        if (tipo == 1)
+            System.out.print("CRM: ");
+        else if (tipo == 2) 
+            System.out.print("CREFITO: ");
+        else if (tipo == 3) 
+            System.out.print("CRO: ");
+    }
 
 }
