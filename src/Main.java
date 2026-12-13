@@ -2,20 +2,22 @@ import java.util.Scanner;
 import classes.Clinica;
 
 /*GRUPO D - Sistema de Clínica Médica
-Descrição: Sistema destinado ao gerenciamento de uma clínica médica, permitindo controlar pacientes, profissionais, consultas e especialidades.
-O sistema deverá permitir:
-Classes:
-Relacionamentos:
-Regras de negócio (Implementar):
-* Não permitir agendamento de consulta para paciente inexistente;
-* Um profissional não poderá possuir duas consultas no mesmo horário;
-* Uma consulta deverá estar associada a um paciente e a um profissional;
-* O profissional deverá possuir uma especialidade cadastrada;
-* Não permitir o cancelamento de uma consulta que já tenha sido realizada;
-* Ao concluir uma consulta, ela deverá ser marcada como realizada.
+Refatorar a funcionalidade de gerenciamento ou consulta do histórico de atendimentos.
+Utilizar classes Wrapper para representar informações numéricas das consultas.
+Implementar uma classe interna relacionada à organização de informações de atendimento.
+Utilizar o Debug para investigar um problema relacionado ao agendamento ou ao histórico.
+Refatorar pelo menos três trechos do sistema, melhorando sua organização.
+•
+•
+Funcionamento do sistema;
+Utilização de classes internas;
+Utilização de Boxing, Unboxing e Classes Wrapper;
+Investigação e correção de um problema utilizando Debug;
+Pelo menos três melhorias realizadas no código;
+Diagrama de Classes UML atualizado.
 
-javac -d bin src/classes/*.java src/Main.java
-java -cp bin Main
+Fabrício Lisboa Prado, Ivo Carlos Moreira Lima,
+João Vítor Carvalho Souza, Rhuan Rocha Rodrigues.
 */ 
 
 public class Main {
@@ -227,13 +229,14 @@ public class Main {
     }
 
     private static int lerInteiro(Scanner scanner) {
-    while (true) {
-        try {
-            return Integer.parseInt(scanner.nextLine().trim());
-        } catch (NumberFormatException e) {
+        while (!scanner.hasNextInt()) {
+            scanner.nextLine();
             System.out.print("Digite um número válido: ");
         }
-    }
+
+        int numero = scanner.nextInt();
+        scanner.nextLine();
+        return numero;
     }
 
     public static void escolherTipo(int tipo) {
