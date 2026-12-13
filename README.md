@@ -6,7 +6,7 @@
 **Progresso: 100%** · 8/8 tarefas concluídas
 <!-- PROGRESSO-FIM -->
 
-## Checklist da Unidade III
+## Checklist
 
 - [x] Manter o funcionamento completo do sistema
 - [x] Criar a classe interna privada `ResumoConsultas`
